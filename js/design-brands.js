@@ -150,15 +150,15 @@ const BRANDS = {
     component: true,
     name: 'Orbit',
     colors: {
-      bg: '#0b0e13',       // graphite
-      surface: '#151a22',
-      ink: '#e9eff6',      // silver-white
-      muted: '#8b98aa',
-      accent: '#a9cdf2',   // ice blue
-      onAccent: '#0b0e13',
-      pop1: '#c9d3df',     // silver
-      pop2: '#7fa8d8',
-      pop3: '#2a3240',
+      bg: '#e8ecf0',       // pale silver
+      surface: '#f7f9fb',
+      ink: '#1e242c',      // graphite (text only)
+      muted: '#5a6573',
+      accent: '#46688f',   // steel blue
+      onAccent: '#ffffff',
+      pop1: '#8d9bad',     // silver
+      pop2: '#46688f',
+      pop3: '#c9d2dc',
     },
     fonts: { display: "'Outfit', sans-serif", body: "'Outfit', sans-serif" },
     copy: {

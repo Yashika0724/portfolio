@@ -123,3 +123,27 @@
   .orb-obj { opacity: 1; filter: none; scale: 1; }
   .orb-specs li, .orb-copy > *, .orb-clock, .orb-line-head, .orb-card, .orb-foot { opacity: 1; translate: 0 0; }
 }
+
+/* ═══ Light, silvery Orbit: graphite is only used for text and small accents ═══ */
+[data-brand="orbit"] .bar { background: rgba(232, 236, 240, .82); border-bottom: 1px solid rgba(30, 36, 44, .1); }
+[data-brand="orbit"] .cats, [data-brand="orbit"] .switcher { border-color: rgba(30, 36, 44, .18); background: rgba(255, 255, 255, .5); }
+[data-brand="orbit"] .cat-pill, [data-brand="orbit"] .switch-pill { background: rgba(70, 104, 143, .14); box-shadow: inset 0 0 0 1px rgba(70, 104, 143, .45); }
+.glass { background: linear-gradient(160deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .55)); border-color: rgba(30, 36, 44, .12); box-shadow: 0 14px 30px -20px rgba(30, 36, 44, .35), inset 0 1px 0 #fff; }
+.orb-stage { background: radial-gradient(60% 55% at 50% 42%, #ffffff, transparent 72%), radial-gradient(40% 30% at 85% 95%, rgba(160, 175, 215, .2), transparent 70%); }
+.orb-ghost { -webkit-text-stroke: 1px rgba(30, 36, 44, .14); }
+.orb-sphere { background: radial-gradient(circle at calc(32% + var(--mx) * 9%) calc(26% + var(--my) * 9%), #fff 0, #f0f4f8 7%, #c5d0dc 28%, #8f9db0 55%, #5e6d80 84%, #465467 100%);
+  box-shadow: inset -2.2vmin -3vmin 7vmin rgba(30, 40, 55, .4), inset 1.4vmin 1.6vmin 4vmin rgba(255, 255, 255, .35), 0 6vmin 10vmin -4vmin rgba(30, 40, 55, .3); }
+.orb-ring { background: conic-gradient(from var(--spin), #cfd8e2, #ffffff 8%, #8d9bad 18%, #e3e9f0 32%, #aab7c6 50%, #f4f7fa 66%, #7f8da0 82%, #cfd8e2); }
+.orb-shadow { background: radial-gradient(closest-side, rgba(30, 40, 55, .35), transparent); }
+.orb-specs li { color: #2c3642; border-color: rgba(30, 36, 44, .2); background: rgba(255, 255, 255, .72); }
+.orb-tag { border-color: rgba(70, 104, 143, .45); }
+.orb-copy h1 span:last-child { background: linear-gradient(100deg, #1e242c, #55789c 48%, #8277bd 78%, #1e242c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.orb-rail::before { background: linear-gradient(90deg, rgba(70, 104, 143, .5), rgba(30, 36, 44, .12)); }
+.orb-dot { box-shadow: 0 0 10px rgba(70, 104, 143, .5); }
+.orb-nav button:hover { background: rgba(70, 104, 143, .1); border-color: rgba(70, 104, 143, .5); }
+.orb-card:hover { border-color: rgba(70, 104, 143, .5); }
+.orb-buy { border-top-color: rgba(30, 36, 44, .12); }
+.orb-btn { border-color: rgba(30, 36, 44, .3); }
+.orb-progress { background: rgba(30, 36, 44, .1); }
+.orb-art ellipse[fill="#000"] { opacity: .16; }
+.orb-art [stroke="#a9cdf2"] { stroke: #6b86a6; }

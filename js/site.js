@@ -9,45 +9,49 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Eyes follow the cursor (mouse and trackpad only).
-  const pupils = [...document.querySelectorAll('.pupil')];
-  if (pupils.length && !reduce && matchMedia('(hover: hover)').matches) {
-    let mx = 0, my = 0, raf = 0;
-    const MAX = 4.5;
+  // Avatar: eyes and head follow the cursor (or the last tap on touch screens).
+  const av = document.getElementById('avatar');
+  if (av && !reduce) {
+    const head = av.querySelector('#av-head');
+    const eyes = [...av.querySelectorAll('.av-eye')].map((g) => ({ w: g.querySelector('.eye-white'), p: g.querySelector('.pupil') }));
+    let mx = 0, my = 0, raf = 0, on = false;
+    const MAX = 5.5;
     const update = () => {
       raf = 0;
-      pupils.forEach((p) => {
-        const r = p.parentNode.querySelector('.eye-white').getBoundingClientRect();
+      const box = av.getBoundingClientRect();
+      const sc = box.width / 320;
+      const cx = box.left + box.width / 2, cy = box.top + box.height * 0.45;
+      const nx = Math.max(-1, Math.min(1, (mx - cx) / (innerWidth * 0.45)));
+      const ny = Math.max(-1, Math.min(1, (my - cy) / (innerHeight * 0.45)));
+      head.style.transform = `translate(${(nx * 7).toFixed(1)}px, ${(ny * 4).toFixed(1)}px) rotate(${(nx * 6).toFixed(1)}deg)`;
+      eyes.forEach(({ w, p }) => {
+        const r = w.getBoundingClientRect();
         const dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
-        const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160);
+        const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 140);
         p.style.transform = `translate(${(dx / d * MAX * k).toFixed(2)}px, ${(dy / d * MAX * k).toFixed(2)}px)`;
       });
     };
-    addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    const move = (e) => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(update); };
+    addEventListener('pointermove', move, { passive: true });
+    addEventListener('pointerdown', move, { passive: true });
+    // Says hi when clicked or tapped.
+    const card = av.closest('.av-card');
+    let t;
+    av.addEventListener('click', () => { card.classList.add('hi'); clearTimeout(t); t = setTimeout(() => card.classList.remove('hi'), 1600); });
   }
 
-  // Says "hi!" once on load, hops when clicked, leans toward the hero buttons.
-  const svg = document.querySelector('.photo-frame svg');
-  const bubble = document.querySelector('.bubble-text');
-  if (svg && bubble) {
-    let t;
-    const greet = (cls, ms) => {
-      svg.classList.remove('hop', 'greet-load', 'greet');
-      void svg.getBBox();
-      if (!reduce) svg.classList.add(cls);
-      svg.classList.add('greet');
-      bubble.textContent = 'hi!';
-      clearTimeout(t);
-      t = setTimeout(() => { bubble.textContent = '{ }'; svg.classList.remove('hop', 'greet-load', 'greet'); }, ms);
-    };
-    svg.addEventListener('click', () => greet('hop', 1400));
-    document.querySelectorAll('.hero-cta .btn, .proof').forEach((b) => {
-      ['pointerenter', 'focus'].forEach((ev) => b.addEventListener(ev, () => svg.classList.add('curious')));
-      ['pointerleave', 'blur'].forEach((ev) => b.addEventListener(ev, () => svg.classList.remove('curious')));
-    });
-    const hello = () => setTimeout(() => greet('greet-load', 2200), 700);
-    if (document.readyState === 'complete') hello(); else addEventListener('load', hello, { once: true });
-  }
+  // Circular reveal into the design gallery, from the cursor.
+  const ov = document.getElementById('rv-ov');
+  document.querySelectorAll('a[data-reveal]').forEach((a) => a.addEventListener('click', (e) => {
+    if (reduce || !ov || !ov.animate || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    const r = a.getBoundingClientRect();
+    const x = e.detail ? e.clientX : r.left + r.width / 2, y = e.detail ? e.clientY : r.top + r.height / 2;
+    ov.hidden = false;
+    ov.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(150vmax at ${x}px ${y}px)` }], { duration: 600, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' })
+      .onfinish = () => { location.href = a.href; };
+  }));
+  addEventListener('pageshow', (e) => { if (e.persisted && ov) { ov.getAnimations().forEach((x) => x.cancel()); ov.hidden = true; } });
 
   // Scroll reveals (once). Content is never left hidden if the observer fails.
   if (!reduce && 'IntersectionObserver' in window) {

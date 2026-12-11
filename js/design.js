@@ -69,6 +69,10 @@
 
     root.dataset.brand = id;
     const caseLink = document.getElementById('case-link');
+    const ids = Object.keys(BRANDS);
+    const nextId = ids[(ids.indexOf(id) + 1) % ids.length];
+    const nextLink = document.getElementById('next-room');
+    if (nextLink) { nextLink.href = '#' + nextId; nextLink.dataset.to = nextId; nextLink.innerHTML = 'Next room: ' + BRANDS[nextId].name + ' &rarr;'; }
     if (caseLink) { caseLink.href = id + '/case-study/'; caseLink.setAttribute('aria-label', 'Read the ' + brand.name + ' case study'); }
     root.dataset.cat = brand.category;
     root.style.setProperty('--font-display', brand.fonts.display);
@@ -142,7 +146,7 @@
       if (on) root.style.setProperty('--cat-pill', i);
     });
     applyColors(BRANDS[id]);
-    history.replaceState(null, '', '#' + id);
+    if (root.dataset.view !== 'lobby') history.replaceState(null, '', '#' + id);
 
     const finish = () => {
       applyContent(id);
