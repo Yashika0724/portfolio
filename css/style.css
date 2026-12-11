@@ -1022,11 +1022,6 @@ footer {
   .cta-block { padding: 32px 24px; }
 }
 
-/* Short screens: the decorative scroll cue would cross the hero buttons */
-@media (max-height: 760px) {
-  .hero-scroll { display: none; }
-}
-
 /* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
