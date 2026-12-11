@@ -42,9 +42,9 @@ COMPONENTS.nord = {
           <li class="n-row" data-shape="${p.shape}" style="--i:${i}">
             <i class="n-rule"></i>
             <span class="n-n">${p.no}</span>
-            <div class="n-obj"><h3>${p.name}</h3></div>
+            <div class="n-obj"><h3>${p.name} <span class="n-arr" aria-hidden="true">&rarr;</span></h3></div>
             <p class="n-cap n-mat">${p.material}</p>
-            <p class="n-price">${p.price}</p>
+            <p class="n-price"><small>from</small> ${p.price}</p>
             ${shape(p.shape, 'n-thumb')}
           </li>`).join('')}
           <li class="n-end" aria-hidden="true"><i class="n-rule"></i></li>

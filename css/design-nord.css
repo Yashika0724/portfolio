@@ -79,6 +79,9 @@
 .n-obj { grid-column: 4 / 9; transition: translate .8s cubic-bezier(.16, 1, .3, 1); }
 .n-obj h3 { font-size: clamp(1.35rem, 2.7vw, 2.7rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.05; }
 .n-obj .n-cap { margin-top: 8px; color: var(--muted); }
+.n-arr { display: inline-block; color: var(--accent); font-weight: 300; margin-left: .15em; transition: translate .7s cubic-bezier(.16, 1, .3, 1); }
+.n-row:hover .n-arr, .n-row:focus-within .n-arr { translate: .3em 0; }
+.n-price small { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-right: .35em; }
 .n-mat { grid-column: 9 / 11; color: var(--muted); }
 .n-price { grid-column: 11 / 13; text-align: right; font-size: clamp(1.05rem, 1.8vw, 1.7rem); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .n-thumb { display: none; width: 52px; height: 52px; fill: var(--accent); }
