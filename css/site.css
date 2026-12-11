@@ -185,6 +185,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .walker.walking .l1 { animation: step 0.36s ease-in-out infinite; } .walker.walking .l2 { animation: step 0.36s ease-in-out infinite reverse; }
 @keyframes step { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
 .walker.back svg { transform: scaleX(-1); }
+.story-next { text-align: center; margin: 14px 0 0; font: 700 .95rem/1 var(--body); }
+.story-next a { display: inline-block; padding: 10px 18px; border: 3px solid var(--ink); border-radius: 99px; background: var(--cream); box-shadow: 0 4px 0 var(--ink); text-decoration: none; transition: transform .2s, background .2s, color .2s; }
+.story-next a:hover, .story-next a:focus-visible { background: var(--terra); color: var(--cream); transform: translateY(-2px); }
 .story-end { text-align: center; font: 400 clamp(1.4rem, 3vw, 2.2rem)/1.2 var(--display); max-width: 20ch; margin: 18px auto 0; color: var(--ink); }
 
 /* ── About ── */
