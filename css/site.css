@@ -261,3 +261,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .morph { display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: auto; background: transparent; gap: 6px; }
   .morph > div { position: relative; opacity: 1; transform: none; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; font-size: .8em; }
 }
+
+/* Design CTA note + "How this started" */
+.dc .fict { display: block; margin-top: 14px; font-size: .84rem; color: var(--ink-soft); }
+.how { padding: clamp(8px, 2vw, 24px) 0 clamp(8px, 2vw, 24px); }
+.how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: clamp(18px, 4vw, 56px); align-items: start; padding-top: clamp(40px, 6vw, 80px); }
+.how .eyebrow { padding-top: .5em; }
+.how p { max-width: 36em; font: 500 clamp(1.2rem, 2.1vw, 1.7rem)/1.5 var(--body); letter-spacing: -.01em; }
+@media (max-width: 720px) { .how-grid { grid-template-columns: 1fr; } }
