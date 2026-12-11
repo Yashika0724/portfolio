@@ -20,12 +20,12 @@
         const cx = box.left + box.width / 2, cy = box.top + box.height * 0.45;
         const nx = Math.max(-1, Math.min(1, (mx - cx) / (innerWidth * 0.4)));
         const ny = Math.max(-1, Math.min(1, (my - cy) / (innerHeight * 0.4)));
-        head.style.transform = `translate(${(nx * 9).toFixed(1)}px, ${(ny * 5).toFixed(1)}px) rotate(${(nx * 9).toFixed(1)}deg)`;
+        head.style.transform = `translate(${(nx * 9).toFixed(1)}px, ${(ny * 5).toFixed(1)}px) rotate(${(nx * 6).toFixed(1)}deg)`;
         eyes.forEach(({ w, p }) => {
           const r = w.getBoundingClientRect();
           const dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
           const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 120);
-          p.style.transform = `translate(${(dx / d * 6 * k).toFixed(2)}px, ${(dy / d * 6 * k).toFixed(2)}px)`;
+          p.style.transform = `translate(${(dx / d * 3.6 * k).toFixed(2)}px, ${(dy / d * 3.6 * k).toFixed(2)}px)`;
         });
       }
       sun.forEach((p) => {

@@ -87,11 +87,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .mouth.m-open { display: none; }
 .portrait.glad .m-open { display: inline; } .portrait.glad .m-calm { display: none; }
 @keyframes tw { 50% { transform: scale(.55) rotate(25deg); opacity: .6; } }
-#av-all { transform-box: fill-box; transform-origin: 50% 100%; animation: hop 6s ease-in-out infinite; }
-@keyframes hop { 0%, 84%, 100% { transform: none; } 88% { transform: translateY(-16px) scale(.99, 1.02); } 92% { transform: translateY(0) scale(1.02, .98); } 95% { transform: translateY(-5px); } }
-.portrait.glad #av-all, .portrait.hi #av-all { animation: bounce .46s ease-in-out infinite; }
-@keyframes bounce { 50% { transform: translateY(-12px) scale(.99, 1.02); } }
-.av-brows { transition: transform .25s var(--out); } .portrait.glad .av-brows { transform: translateY(-7px); }
+#av-all { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 6s ease-in-out infinite; transition: translate .4s var(--out); }
+@keyframes breathe { 50% { transform: scale(1.012); } }
+.portrait.glad #av-all, .portrait.hi #av-all { translate: 0 -5px; }
+.av-brows { transition: transform .3s var(--out); } .portrait.glad .av-brows { transform: translateY(-3px); }
 .av-eye { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 5.2s infinite; }
 @keyframes blink { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(.08); } }
 .hint { position: absolute; z-index: 4; left: -34%; bottom: 16%; width: 150px; font: 700 1.55rem/1 var(--hand); transform: rotate(-5deg); color: var(--ink); }
