@@ -68,6 +68,8 @@
     const brand = BRANDS[id];
 
     root.dataset.brand = id;
+    const caseLink = document.getElementById('case-link');
+    if (caseLink) { caseLink.href = id + '/case-study/'; caseLink.setAttribute('aria-label', 'Read the ' + brand.name + ' case study'); }
     root.dataset.cat = brand.category;
     root.style.setProperty('--font-display', brand.fonts.display);
     root.style.setProperty('--font-body', brand.fonts.body);

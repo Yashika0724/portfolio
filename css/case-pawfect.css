@@ -1,0 +1,37 @@
+/* Pawfect case study: soft, round, bouncy. */
+body.cs-pawfect { --bg: #fff3f1; --ink: #3b2b52; --muted: #6b5a82; --accent: #e8628a; --card: #fff; --line: #ecd9dc; --font-display: "Fredoka", system-ui, sans-serif; --font-body: "Nunito", system-ui, sans-serif; --r: 28px; --sw-r: 50%;
+  background: var(--bg) radial-gradient(60vmax 40vmax at 100% 0%, #e9ddfb 0, transparent 60%), radial-gradient(50vmax 36vmax at 0% 60%, #d4f0e3 0, transparent 60%); background-repeat: no-repeat; background-attachment: fixed; }
+.cs-pawfect, .cs-pawfect a { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cg fill='%23ff93ae' stroke='%233b2b52' stroke-width='2' stroke-linejoin='round'%3E%3Cellipse cx='17' cy='23' rx='9' ry='7'/%3E%3Cellipse cx='6.5' cy='15' rx='3.4' ry='4.2' transform='rotate(-25 6.5 15)'/%3E%3Cellipse cx='12.5' cy='8.5' rx='3.4' ry='4.4' transform='rotate(-8 12.5 8.5)'/%3E%3Cellipse cx='21.5' cy='8.5' rx='3.4' ry='4.4' transform='rotate(8 21.5 8.5)'/%3E%3Cellipse cx='27.5' cy='15' rx='3.4' ry='4.2' transform='rotate(25 27.5 15)'/%3E%3C/g%3E%3C/svg%3E") 17 17, auto; }
+.cs-pawfect h1 { color: var(--ink); letter-spacing: -.01em; font-weight: 700; }
+.cs-pawfect h1 em { font-style: normal; background: linear-gradient(transparent 62%, #ff93ae 62%); }
+.cs-pawfect .cs-label { background: #ffe39a; border: 3px solid var(--ink); border-radius: 99px; box-shadow: 0 4px 0 var(--ink); transform: rotate(-2deg); }
+.cs-pawfect .cs-top a { border: 3px solid var(--ink); border-radius: 99px; padding: 8px 18px; background: #fff; box-shadow: 0 4px 0 var(--ink); transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.cs-pawfect .cs-top a:hover { transform: translateY(-3px) rotate(-1deg); }
+.cs-pawfect .cs-snap dl { background: #fff; border: 3px solid var(--ink); border-radius: var(--r); box-shadow: 0 6px 0 var(--ink); }
+.cs-pawfect .cs-snap dl > div + div { border-left: 2px dashed #e3c8cf; }
+.cs-pawfect .cs-sec h2 { font-weight: 700; }
+.cs-pawfect .cs-sec h2 .n { display: inline-grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: #ff93ae; color: var(--ink); border: 3px solid var(--ink); font-size: .55em; letter-spacing: 0; margin-bottom: 12px; }
+.cs-pawfect .cs-list li::before { border-radius: 50%; background: #ff93ae; border: 2px solid var(--ink); width: 12px; height: 12px; }
+.cs-pawfect .cs-card { border: 3px solid var(--ink); border-radius: var(--r); box-shadow: 0 6px 0 var(--ink); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+.cs-pawfect .cs-card:hover { transform: translateY(-6px) rotate(-.6deg); }
+.cs-pawfect .cs-card:nth-child(1) .vis { background: #ffe9ee; } .cs-pawfect .cs-card:nth-child(2) .vis { background: #fff3c9; }
+.cs-pawfect .cs-card:nth-child(3) .vis { background: #d6f2e5; } .cs-pawfect .cs-card:nth-child(4) .vis { background: #e4dafc; }
+.cs-pawfect .cs-card .vis { border-bottom: 3px solid var(--ink); }
+.cs-pawfect .sw i { border: 3px solid var(--ink); }
+.cs-pawfect .spec { font: 700 2.3rem/1 "Fredoka", sans-serif; text-align: center; }
+.cs-pawfect .spec2 { font: 600 1rem/1.4 "Nunito", sans-serif; margin-top: 10px; text-align: center; }
+.demo-bounce { display: flex; align-items: flex-end; gap: 28px; height: 120px; }
+.demo-bounce i { width: 46px; height: 46px; border-radius: 50%; background: #ff93ae; border: 3px solid var(--ink); animation: pb 1.3s cubic-bezier(.3, 0, .4, 1) infinite; }
+.demo-bounce b { padding: 12px 20px; border: 3px solid var(--ink); border-radius: 99px; background: #ff93ae; box-shadow: 0 5px 0 var(--ink); font: 700 1rem "Fredoka", sans-serif; animation: pq 1.3s ease-in-out infinite; }
+@keyframes pb { 0%, 100% { transform: translateY(0) scale(1.15, .85); } 45% { transform: translateY(-64px) scale(.92, 1.08); } }
+@keyframes pq { 0%, 100% { transform: scale(1); } 50% { transform: scale(.94, 1.04); } }
+.cs-pawfect .cs-iter li { border-top: 3px dotted #e3c8cf; }
+.cs-pawfect .cs-iter li::before { background: #ffe39a; border: 3px solid var(--ink); border-radius: 50%; width: 2em; height: 2em; display: grid; place-items: center; color: var(--ink); top: 14px; font-size: .8rem; }
+.cs-pawfect .cs-final .frame { border: 3px solid var(--ink); border-radius: var(--r); box-shadow: 0 6px 0 var(--ink); }
+.cs-pawfect .cs-cta { background: #ff93ae; color: var(--ink); border: 3px solid var(--ink); border-radius: 99px; box-shadow: 0 5px 0 var(--ink); transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.cs-pawfect .cs-cta:hover, .cs-pawfect .cs-foot a:hover { transform: translateY(-3px) rotate(-1deg); }
+.cs-pawfect .cs-foot a { background: #fff; border: 3px solid var(--ink); border-radius: 99px; box-shadow: 0 5px 0 var(--ink); transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.cs-pawfect .cs-foot a.next { background: #ffe39a; }
+.cs-pawfect.js .rv, .js.cs-pawfect .rv { transform: translateY(46px) scale(.94); transition: opacity .5s ease, transform .8s cubic-bezier(.34, 1.56, .64, 1); transition-delay: var(--d, 0ms); }
+.js.cs-pawfect .rv.in { transform: none; }
+.cs-pawfect .cs-hero h1 { margin-bottom: 26px; }

@@ -1,0 +1,107 @@
+/* Case study pages: shared structure for all four brands.
+   Each brand sets the variables below and adds its own look in css/case-<brand>.css. */
+:root {
+  --bg: #fff; --ink: #111; --muted: #555; --accent: #06f; --card: #fff; --line: #ddd;
+  --font-display: system-ui, sans-serif; --font-body: system-ui, sans-serif;
+  --r: 12px; --m: clamp(18px, 4vw, 56px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body.cs { background: var(--bg); color: var(--ink); font: 400 1.05rem/1.6 var(--font-body); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+.cs img { max-width: 100%; display: block; }
+.cs a { color: inherit; }
+.cs ul, .cs ol { list-style: none; }
+.cs :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 90; background: #000; color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none; }
+.skip:focus { top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cs-wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding-inline: var(--m); position: relative; }
+.todo { background: repeating-linear-gradient(45deg, #fff6c9, #fff6c9 6px, #fdeca0 6px, #fdeca0 12px); border: 1.5px dashed #b38a00; color: #6b5200; padding: 1px 6px; border-radius: 6px; font: 600 .86em/1.4 system-ui, sans-serif; white-space: nowrap; }
+
+.cs-top { position: relative; z-index: 5; }
+.cs-top .cs-wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 64px; }
+.cs-top a { text-decoration: none; font-weight: 600; font-size: .92rem; }
+.cs-top .where { font-size: .8rem; opacity: .75; }
+
+/* Header */
+.cs-hero { padding: clamp(28px, 5vw, 70px) 0 clamp(36px, 5vw, 64px); }
+.cs-hero .cs-wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(20px, 4vw, 60px); align-items: center; }
+.cs-cat { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+.cs-hero h1 { margin: 14px 0 18px; font-family: var(--font-display); font-size: clamp(3.4rem, 12vw, 9.5rem); line-height: .9; }
+.cs-label { display: inline-block; font-size: .86rem; font-weight: 600; padding: 6px 14px; }
+.cs-hero-art { display: grid; place-items: center; min-height: 220px; }
+.cs-hero-art svg { width: min(100%, 330px); height: auto; overflow: visible; }
+
+/* Snapshot */
+.cs-snap { padding-bottom: clamp(36px, 5vw, 70px); }
+.cs-snap dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.cs-snap dl > div { padding: 18px 20px; }
+.cs-snap dt { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; opacity: .7; margin-bottom: 6px; }
+.cs-snap dd { font-weight: 500; line-height: 1.4; }
+
+/* Sections */
+.cs-sec { padding: clamp(34px, 5vw, 72px) 0; }
+.cs-sec > .cs-wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: clamp(18px, 4vw, 56px); align-items: start; }
+.cs-sec h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.05; position: sticky; top: 24px; }
+.cs-sec h2 .n { display: block; font-size: .5em; letter-spacing: .14em; margin-bottom: 10px; color: var(--accent); }
+.cs-lead { font-size: clamp(1.15rem, 1.9vw, 1.5rem); line-height: 1.45; max-width: 34em; }
+.cs-note { margin-bottom: 16px; font-weight: 600; }
+.cs-list { display: grid; gap: 12px; }
+.cs-list li { position: relative; padding-left: 24px; max-width: 40em; }
+.cs-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 10px; background: var(--accent); }
+
+/* Decisions: four cards, each with a visual */
+.cs-dec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.cs-card { background: var(--card); overflow: hidden; display: flex; flex-direction: column; }
+.cs-card .vis { min-height: 200px; display: grid; place-items: center; padding: 22px; position: relative; overflow: hidden; }
+.cs-card .txt { padding: 18px 22px 22px; }
+.cs-card h3 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 6px; }
+.cs-card p { font-size: .98rem; line-height: 1.5; color: var(--muted); }
+.sw { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.sw span { display: grid; gap: 6px; font-size: .68rem; text-align: center; }
+.sw i { display: block; width: 52px; height: 52px; border-radius: var(--sw-r, 8px); }
+.mascot-vis svg { width: 190px; height: auto; overflow: visible; }
+
+/* Process */
+.cs-iter { display: grid; gap: 0; counter-reset: it; }
+.cs-iter li { counter-increment: it; position: relative; padding: 18px 0 18px 56px; border-top: 1px solid var(--line); max-width: 44em; }
+.cs-iter li::before { content: counter(it, decimal-leading-zero); position: absolute; left: 0; top: 18px; font: 700 .9rem/1.6 var(--font-display); color: var(--accent); }
+
+/* Final result */
+.cs-final .shots { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 24px); align-items: start; }
+.cs-final figure { display: grid; gap: 10px; }
+.cs-final figure.wide { grid-column: 1 / -1; }
+.cs-final .frame { overflow: hidden; background: #fff; }
+.cs-final .frame img { width: 100%; height: auto; }
+.cs-final figcaption { font-size: .86rem; opacity: .75; }
+.cs-final .tall .frame { max-height: 560px; }
+.cs-final .tall .frame img { object-fit: cover; object-position: top; height: 560px; }
+.cs-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 13px 22px; font-weight: 700; text-decoration: none; background: var(--ink); color: var(--bg); }
+
+/* Footer: back + next */
+.cs-foot { padding: clamp(36px, 5vw, 70px) 0 clamp(36px, 5vw, 60px); }
+.cs-foot .cs-wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
+.cs-foot a { text-decoration: none; font-weight: 700; padding: 14px 22px; display: inline-flex; gap: 8px; }
+
+/* reveal (each brand sets its own motion) */
+.js .rv { opacity: 0; }
+.js .rv.in { opacity: 1; }
+
+@media (max-width: 900px) {
+  .cs-hero .cs-wrap { grid-template-columns: 1fr; }
+  .cs-snap dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-sec > .cs-wrap { grid-template-columns: 1fr; }
+  .cs-sec h2 { position: static; }
+  .cs-dec { grid-template-columns: 1fr; }
+  .cs-final .shots { grid-template-columns: 1fr; }
+  .cs-final .tall .frame img { height: 420px; }
+}
+@media (max-width: 480px) { .cs-snap dl { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .rv { opacity: 1; transform: none; filter: none; }
+}
+.cs-hero h1 { font-size: clamp(3.2rem, 11vw, 8rem); overflow-wrap: anywhere; }
+.cs-vis-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cs-card .vis.shot { padding: 0; min-height: 230px; }

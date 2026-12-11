@@ -1,0 +1,51 @@
+/* Studio Nord case study: Swiss minimal. Off-white, black, one burnt orange. */
+body.cs-nord { --bg: #efece6; --ink: #0a0a0a; --muted: #5d5952; --accent: #c2410c; --card: transparent; --line: #cbc6bb; --font-display: "Inter Tight", system-ui, sans-serif; --font-body: "Inter Tight", system-ui, sans-serif; --r: 0px; --sw-r: 0px; font-size: 1rem; letter-spacing: -.005em; }
+.cs-nord::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; background: repeating-linear-gradient(90deg, transparent 0, transparent calc((100% - 2 * var(--m)) / 12 - 1px), rgba(10, 10, 10, .06) calc((100% - 2 * var(--m)) / 12 - 1px), rgba(10, 10, 10, .06) calc((100% - 2 * var(--m)) / 12)) var(--m) 0 / calc(100% - 2 * var(--m)) 100% no-repeat; }
+.cs-nord .cs-top, .cs-nord main, .cs-nord .cs-foot { position: relative; z-index: 1; }
+.cs-nord .cs-top .cs-wrap { border-bottom: 1px solid var(--ink); }
+.cs-nord .cs-top a:hover { color: var(--accent); }
+.cs-nord .cs-hero h1 { font-weight: 600; letter-spacing: -.065em; font-size: clamp(3.4rem, 14vw, 11rem); line-height: .82; }
+.cs-nord .cs-hero h1 span { display: inline-block; width: .13em; height: .13em; background: var(--accent); margin-left: .03em; }
+.cs-nord .cs-cat, .cs-nord .cs-label { font-size: .76rem; letter-spacing: .02em; text-transform: none; font-weight: 500; padding: 0; }
+.cs-nord .cs-label { margin-top: 4px; padding-left: 16px; position: relative; }
+.cs-nord .cs-label::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; background: var(--accent); }
+.cs-nord .cs-snap dl { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.cs-nord .cs-snap dl > div { padding-left: 0; }
+.cs-nord .cs-snap dt { font-weight: 500; letter-spacing: .02em; text-transform: none; opacity: .65; }
+.cs-nord .cs-sec > .cs-wrap { border-top: 1px solid var(--ink); padding-top: 20px; }
+.cs-nord .cs-sec h2 { font-weight: 500; letter-spacing: -.03em; }
+.cs-nord .cs-sec h2 .n { font-weight: 300; font-size: 2.4em; letter-spacing: -.06em; line-height: .8; margin-bottom: 16px; }
+.cs-nord .cs-lead { font-weight: 500; letter-spacing: -.03em; }
+.cs-nord .cs-list li::before { width: 8px; height: 8px; top: .65em; }
+.cs-nord .cs-dec { gap: 0; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.cs-nord .cs-card { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.cs-nord .cs-card .vis { border-bottom: 1px solid var(--line); background: rgba(10, 10, 10, .025); min-height: 220px; }
+.cs-nord .cs-card h3 { font-weight: 600; letter-spacing: -.02em; }
+.cs-nord .sw i { border: 1px solid var(--ink); width: 64px; height: 64px; }
+.cs-nord .spec { font: 600 3.4rem/.85 "Inter Tight", sans-serif; letter-spacing: -.06em; }
+.cs-nord .spec2 { margin-top: 12px; font-size: .8rem; color: var(--muted); }
+.demo-idx { width: 100%; max-width: 320px; }
+.demo-idx div { display: grid; grid-template-columns: 2.4em 1fr auto; gap: 10px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--ink); font-weight: 500; }
+.demo-idx div:last-child { border-bottom: 1px solid var(--ink); }
+.demo-idx b { font-weight: 300; font-size: 1.5rem; letter-spacing: -.05em; transition: color .6s ease; }
+.demo-idx div:hover b { color: var(--accent); }
+.demo-idx svg { width: 20px; height: 20px; fill: var(--accent); }
+.demo-lines { width: 100%; max-width: 300px; display: grid; gap: 22px; }
+.demo-lines i { display: block; height: 1px; background: var(--ink); transform-origin: left; animation: nl 5s cubic-bezier(.65, 0, .35, 1) infinite; }
+.demo-lines i:nth-child(2) { animation-delay: .5s; width: 70%; } .demo-lines i:nth-child(3) { animation-delay: 1s; width: 40%; background: var(--accent); height: 3px; }
+@keyframes nl { 0% { transform: scaleX(0); } 35%, 75% { transform: scaleX(1); } 100% { transform: scaleX(0); transform-origin: right; } }
+.cs-nord .cs-iter li { border-top: 1px solid var(--ink); }
+.cs-nord .cs-iter li::before { font-weight: 300; font-size: 1.6rem; letter-spacing: -.05em; line-height: 1; top: 16px; }
+.cs-nord .cs-final .frame { border: 1px solid var(--ink); }
+.cs-nord .cs-cta { background: transparent; color: var(--ink); border: 1px solid var(--ink); transition: background .6s ease, color .6s ease; }
+.cs-nord .cs-cta:hover { background: var(--ink); color: var(--bg); }
+.cs-nord .cs-foot .cs-wrap { border-top: 1px solid var(--ink); padding-top: 20px; }
+.cs-nord .cs-foot a { padding-inline: 0; font-weight: 500; transition: color .5s ease; }
+.cs-nord .cs-foot a:hover { color: var(--accent); }
+.js.cs-nord .rv { transform: translateY(10px); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--d, 0ms); }
+.js.cs-nord .rv.in { transform: none; }
+.cs-nord .cs-sec > .cs-wrap::before { content: ""; position: absolute; left: var(--m); right: var(--m); top: 0; height: 1px; background: var(--ink); transform-origin: left; }
+.js.cs-nord .cs-sec > .cs-wrap { border-top-color: transparent; }
+.cs-nord .cs-hero .cs-wrap { grid-template-columns: 1fr; }
+.cs-nord .cs-hero h1 { font-size: clamp(3.2rem, 15vw, 12.5rem); overflow-wrap: normal; white-space: nowrap; }
+.cs-nord .cs-hero-art { display: none; }
