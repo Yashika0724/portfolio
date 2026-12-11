@@ -34,7 +34,7 @@ body.cs { background: var(--bg); color: var(--ink); font: 400 1.05rem/1.6 var(--
 
 /* Snapshot */
 .cs-snap { padding-bottom: clamp(36px, 5vw, 70px); }
-.cs-snap dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.cs-snap dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
 .cs-snap dl > div { padding: 18px 20px; }
 .cs-snap dt { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; opacity: .7; margin-bottom: 6px; }
 .cs-snap dd { font-weight: 500; line-height: 1.4; }
