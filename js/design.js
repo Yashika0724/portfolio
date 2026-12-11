@@ -72,7 +72,7 @@
     const ids = Object.keys(BRANDS);
     const nextId = ids[(ids.indexOf(id) + 1) % ids.length];
     const nextLink = document.getElementById('next-room');
-    if (nextLink) { nextLink.href = '#' + nextId; nextLink.dataset.to = nextId; nextLink.innerHTML = 'Next room: ' + BRANDS[nextId].name + ' &rarr;'; }
+    if (nextLink) { nextLink.href = '#' + nextId; nextLink.dataset.to = nextId; nextLink.innerHTML = 'Next project: ' + BRANDS[nextId].name + ' &rarr;'; }
     if (caseLink) { caseLink.href = id + '/case-study/'; caseLink.setAttribute('aria-label', 'Read the ' + brand.name + ' case study'); }
     root.dataset.cat = brand.category;
     root.style.setProperty('--font-display', brand.fonts.display);

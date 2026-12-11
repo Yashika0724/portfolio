@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-brand="pawfect">
 <head>
+  <script>if (/[?&]bare\b/.test(location.search)) document.documentElement.classList.add("bare");document.documentElement.dataset.view = /^#(pawfect|zap|nord|orbit)$/.test(location.hash) ? "room" : "lobby";</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Four fictional brand identities across two categories. Design work by Yashika Sharma." />
@@ -13,13 +14,84 @@
   <link rel="stylesheet" href="../css/design.css" />
   <link rel="stylesheet" href="../css/design-nord.css" />
   <link rel="stylesheet" href="../css/design-orbit.css" />
+  <link rel="stylesheet" href="../css/gallery.css" />
 </head>
 <body class="booting">
 
-  <a class="skip" href="#shop">Skip to the shop</a>
+  <a class="skip skip-room" href="#shop">Skip to the shop</a>
+  <a class="skip skip-lobby" href="#gstage">Skip to the gallery</a>
 
+  <div id="lobby" class="lobby" role="main" aria-label="Design gallery">
+    <div class="wall" aria-hidden="true"><div class="wl wl1"></div><div class="wl wl2"></div></div>
+    <header class="g-top">
+      <a class="g-back" href="../index.html" data-reveal>&larr; Back to portfolio</a>
+      <div class="g-title"><h1>Design</h1><p>Four fictional brands, designed for fun.</p></div>
+    </header>
+    <div class="g-stage" id="gstage" tabindex="-1">
+      <ul class="g-track" id="gtrack">
+      <li class="exhibit" data-brand="pawfect" data-i="0">
+        <a class="frame-link" href="#pawfect" aria-label="Enter the Pawfect room">
+          <span class="frame"><picture><source media="(max-width: 760px)" srcset="../assets/gallery/pawfect-m.webp" width="780" height="1200"><img src="../assets/gallery/pawfect.webp" width="1440" height="900" alt="A soft, bouncy pet grooming brand with a puppy mascot." decoding="async" draggable="false"></picture><span class="g-enter" aria-hidden="true">Enter</span></span>
+          <span class="shadow" aria-hidden="true"></span>
+        </a>
+        <div class="plaque-card">
+          <h2>Pawfect</h2>
+          <p class="cat">Pet grooming and treats</p>
+          <p class="tag">Fictional brand &middot; concept project</p>
+          <p class="cred">Concept and direction by Yashika. Built with AI tools.</p>
+        </div>
+      </li>
+      <li class="exhibit" data-brand="zap" data-i="1">
+        <a class="frame-link" href="#zap" aria-label="Enter the Zap Soda room">
+          <span class="frame"><picture><source media="(max-width: 760px)" srcset="../assets/gallery/zap-m.webp" width="780" height="1200"><img src="../assets/gallery/zap.webp" width="1440" height="900" alt="A loud, chunky soda brand with a can mascot." decoding="async" draggable="false"></picture><span class="g-enter" aria-hidden="true">Enter</span></span>
+          <span class="shadow" aria-hidden="true"></span>
+        </a>
+        <div class="plaque-card">
+          <h2>Zap Soda</h2>
+          <p class="cat">Soda brand</p>
+          <p class="tag">Fictional brand &middot; concept project</p>
+          <p class="cred">Concept and direction by Yashika. Built with AI tools.</p>
+        </div>
+      </li>
+      <li class="exhibit" data-brand="nord" data-i="2">
+        <a class="frame-link" href="#nord" aria-label="Enter the Studio Nord room">
+          <span class="frame"><picture><source media="(max-width: 760px)" srcset="../assets/gallery/nord-m.webp" width="780" height="1200"><img src="../assets/gallery/nord.webp" width="1440" height="900" alt="A minimal Swiss-style ceramic studio page." decoding="async" draggable="false"></picture><span class="g-enter" aria-hidden="true">Enter</span></span>
+          <span class="shadow" aria-hidden="true"></span>
+        </a>
+        <div class="plaque-card">
+          <h2>Studio Nord</h2>
+          <p class="cat">Ceramic studio</p>
+          <p class="tag">Fictional brand &middot; concept project</p>
+          <p class="cred">Concept and direction by Yashika. Built with AI tools.</p>
+        </div>
+      </li>
+      <li class="exhibit" data-brand="orbit" data-i="3">
+        <a class="frame-link" href="#orbit" aria-label="Enter the Orbit room">
+          <span class="frame"><picture><source media="(max-width: 760px)" srcset="../assets/gallery/orbit-m.webp" width="780" height="1200"><img src="../assets/gallery/orbit.webp" width="1440" height="900" alt="A light, silvery product drop page with a tilting chrome sphere." decoding="async" draggable="false"></picture><span class="g-enter" aria-hidden="true">Enter</span></span>
+          <span class="shadow" aria-hidden="true"></span>
+        </a>
+        <div class="plaque-card">
+          <h2>Orbit</h2>
+          <p class="cat">Product drops</p>
+          <p class="tag">Fictional brand &middot; concept project</p>
+          <p class="cred">Concept and direction by Yashika. Built with AI tools.</p>
+        </div>
+      </li>
+      </ul>
+    </div>
+    <div class="g-ui">
+      <div class="g-progress" aria-hidden="true"><i></i></div>
+      <div class="g-dots" role="group" aria-label="Choose an exhibit"><button type="button" data-go="0" aria-label="Show Pawfect"></button><button type="button" data-go="1" aria-label="Show Zap Soda"></button><button type="button" data-go="2" aria-label="Show Studio Nord"></button><button type="button" data-go="3" aria-label="Show Orbit"></button></div>
+      <p class="g-keys" aria-hidden="true"><span class="k-fine">Scroll, drag or use the arrow keys</span><span class="k-touch">Swipe</span></p>
+    </div>
+    <div class="g-floor" aria-hidden="true"></div>
+  </div>
+
+  <div id="reveal" class="reveal" hidden aria-hidden="true"></div>
+
+  <div id="room">
   <header class="bar">
-    <a class="back" href="../index.html">← Back to portfolio</a>
+    <a class="back" id="back-gallery" href="./">← Back to gallery</a>
     <div class="pick">
       <div class="cats-wrap"><div class="cats-inner">
         <div class="cats" role="group" aria-label="Choose a category">
@@ -61,7 +133,7 @@
         <button type="button" id="mascot" class="mascot">
           <span class="mascot-float"><span class="mascot-squish" id="mascotArt"></span></span>
         </button>
-        <p class="hint" data-copy="hint" aria-hidden="true"></p>
+        <p class="g-hint" data-copy="hint" aria-hidden="true"></p>
       </div>
     </section>
 
@@ -82,7 +154,13 @@
     <p class="foot-note">A fictional brand · Design &amp; code by Yashika Sharma · <a href="../index.html">Back to portfolio</a></p>
   </footer>
 
-  <a class="case-link" id="case-link" href="pawfect/case-study/">Case study <span aria-hidden="true">→</span></a>
+  </div>
+
+  <nav class="plaque" aria-label="Room controls">
+    <a href="./" id="plaque-back">&larr; Back to gallery</a>
+    <a href="pawfect/case-study/" id="case-link">Case study</a>
+    <a href="#zap" id="next-room">Next project &rarr;</a>
+  </nav>
 
   <p class="sr-only" id="announce" role="status"></p>
 
@@ -91,5 +169,6 @@
   <script src="../js/design-nord.js"></script>
   <script src="../js/design-orbit.js"></script>
   <script src="../js/design.js"></script>
+  <script src="../js/gallery.js"></script>
 </body>
 </html>
