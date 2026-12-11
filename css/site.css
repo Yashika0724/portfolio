@@ -272,3 +272,5 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
   .ii b, .pulse, .float, #av-all, .av-eye, .portrait.glad #av-all, .portrait.hi #av-all { animation: none; }
   .pic { transition: none; }
 }
+
+.oss-intro .more { margin: 10px 0 0; font: 500 .98rem/1.45 var(--body); max-width: 38ch; }
