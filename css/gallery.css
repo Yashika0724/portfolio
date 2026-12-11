@@ -153,3 +153,7 @@ html[data-view="lobby"], html[data-view="lobby"] body { background: var(--g-wall
 .lobby, .lobby a, .lobby button { cursor: auto; }
 .lobby a, .lobby button { cursor: pointer; }
 .g-stage { cursor: grab; } .g-stage.drag { cursor: grabbing; }
+
+.plaque-card .wing { display: inline-block; margin-bottom: 8px; padding: 4px 10px; font: 700 .64rem/1 "Inter Tight", system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; background: var(--g-wall); border: 2px solid var(--g-ink); border-radius: 99px; }
+.g-title .g-groups { font: 600 .82rem/1.35 "Inter Tight", system-ui, sans-serif; max-width: 30ch; margin-left: auto; color: var(--g-soft); }
+@media (max-width: 760px) { .g-title .g-groups { display: none; } }
