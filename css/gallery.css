@@ -94,3 +94,26 @@ html.bare .bar, html.bare .plaque { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { .frame, .shadow, .g-enter { transition: none !important; } }
 @media (max-width: 760px) { .frame img { aspect-ratio: 13 / 20; } }
+
+/* Room controls take the look of the room they are in */
+.plaque { background: var(--surface, #fff); border-color: var(--ink); color: var(--ink); font-family: var(--font-body, system-ui); backdrop-filter: none; }
+.plaque a { color: var(--ink); font-family: inherit; }
+.plaque a + a { border-left-color: color-mix(in srgb, var(--ink) 25%, transparent); }
+.plaque a:hover { background: var(--accent); color: var(--on-accent, var(--ink)); }
+.plaque a:focus-visible { outline-color: var(--ink); }
+[data-brand="pawfect"] .plaque { border: 3px solid var(--ink); border-radius: 99px; overflow: hidden; box-shadow: 0 5px 0 var(--ink); font-weight: 800; }
+[data-brand="pawfect"] .plaque a { text-transform: none; letter-spacing: 0; font-size: .9rem; font-weight: 800; }
+[data-brand="zap"] .plaque { border: 4px solid var(--ink); border-radius: 0; box-shadow: 6px 6px 0 var(--ink); background: var(--surface); }
+[data-brand="zap"] .plaque a { font-family: 'Archivo', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+[data-brand="zap"] .plaque a:hover { background: var(--accent); color: var(--ink); }
+[data-brand="nord"] .plaque { border: 1px solid var(--ink); border-radius: 0; box-shadow: none; background: var(--bg); }
+[data-brand="nord"] .plaque a { font-family: 'Inter Tight', sans-serif; font-weight: 500; text-transform: none; letter-spacing: -.005em; font-size: .86rem; }
+[data-brand="nord"] .plaque a:hover { background: transparent; color: var(--accent); }
+[data-brand="orbit"] .plaque { border: 1px solid rgba(30, 36, 44, .16); border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, .78); backdrop-filter: blur(14px); box-shadow: 0 14px 30px -16px rgba(30, 36, 44, .35); }
+[data-brand="orbit"] .plaque a { font-family: 'Outfit', sans-serif; font-weight: 300; letter-spacing: .1em; }
+[data-brand="orbit"] .plaque a:hover { background: rgba(70, 104, 143, .14); color: var(--ink); }
+@media (max-width: 760px) {
+  [data-brand="pawfect"] .plaque, [data-brand="zap"] .plaque, [data-brand="orbit"] .plaque { border-radius: 0; box-shadow: none; border-width: 3px 0 0; }
+  [data-brand="nord"] .plaque { border-width: 1px 0 0; }
+  [data-brand="orbit"] .plaque { border-width: 1px 0 0; }
+}
