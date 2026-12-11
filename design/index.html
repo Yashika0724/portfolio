@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="pawfect">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Four fictional brand identities across two categories. Design work by Yashika Sharma." />
+  <meta name="theme-color" content="#fff3f1" />
+  <title>Design — Yashika Sharma</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23ff93ae'/><circle cx='16' cy='16' r='6' fill='%233b2b52'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Dela+Gothic+One&family=Fredoka:wght@500;600;700&family=Inter+Tight:wght@300;400;500;600;700&family=Nunito:wght@500;700;800&family=Outfit:wght@100;200;300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/design.css" />
+  <link rel="stylesheet" href="../css/design-nord.css" />
+  <link rel="stylesheet" href="../css/design-orbit.css" />
+</head>
+<body class="booting">
+
+  <a class="skip" href="#shop">Skip to the shop</a>
+
+  <header class="bar">
+    <a class="back" href="../index.html">← Back to portfolio</a>
+    <div class="pick">
+      <div class="cats-wrap"><div class="cats-inner">
+        <div class="cats" role="group" aria-label="Choose a category">
+          <span class="cat-pill" aria-hidden="true"></span>
+          <button type="button" data-cat="playful">Playful &amp; Cute</button>
+          <button type="button" data-cat="editorial">Editorial &amp; Experimental</button>
+        </div>
+      </div></div>
+      <!-- brand buttons are built by design.js for the active category -->
+      <div class="switcher" role="group" aria-label="Choose a brand identity">
+        <span class="switch-pill" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="byline">Four brand identities<span> · designed &amp; built by Yashika</span></p>
+  </header>
+  <div class="curtain" aria-hidden="true"></div>
+
+  <!-- Background art: one layer per identity, cross-faded -->
+  <div class="decor" aria-hidden="true">
+    <div class="decor-pawfect"><i></i><i></i><i></i></div>
+    <div class="decor-zap"></div>
+  </div>
+
+  <main id="shop" class="swap">
+    <div class="shop-nav">
+      <p class="wordmark" data-copy="wordmark"></p>
+      <p class="tagline" data-copy="tagline"></p>
+      <p class="cart"><span data-copy="cartLabel"></span> <b id="cartCount">0</b></p>
+    </div>
+
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow" data-copy="eyebrow"></p>
+        <h1 id="headline"></h1>
+        <p class="sub" data-copy="sub"></p>
+        <a class="btn" href="#shelf" data-copy="cta"></a>
+      </div>
+      <div class="hero-mascot">
+        <button type="button" id="mascot" class="mascot">
+          <span class="mascot-float"><span class="mascot-squish" id="mascotArt"></span></span>
+        </button>
+        <p class="hint" data-copy="hint" aria-hidden="true"></p>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+    <section id="shelf" class="shelf" aria-labelledby="shelfTitle">
+      <h2 id="shelfTitle" data-copy="shelfTitle"></h2>
+      <ul class="products" id="products"></ul>
+    </section>
+  </main>
+
+  <!-- Editorial & Experimental brands render their own page here (see js/design-*.js) -->
+  <div id="stage" class="swap"></div>
+
+  <footer class="foot swap">
+    <p class="foot-big" data-copy="footerBig"></p>
+    <p data-copy="footerSmall"></p>
+    <p class="foot-note">A fictional brand · Design &amp; code by Yashika Sharma · <a href="../index.html">Back to portfolio</a></p>
+  </footer>
+
+  <p class="sr-only" id="announce" role="status"></p>
+
+  <script src="../js/design-brands.js"></script>
+  <script src="../js/design-art.js"></script>
+  <script src="../js/design-nord.js"></script>
+  <script src="../js/design-orbit.js"></script>
+  <script src="../js/design.js"></script>
+</body>
+</html>
