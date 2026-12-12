@@ -274,3 +274,13 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
 }
 
 .oss-intro .more { margin: 10px 0 0; font: 500 .98rem/1.45 var(--body); max-width: 38ch; }
+
+/* Work experience */
+.exp { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; }
+.job { background: var(--cream); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--ink); padding: 26px 28px; }
+.job h3 { font: 400 clamp(1.6rem, 3vw, 2.2rem)/1 var(--display); margin: 0 0 8px; color: var(--terra); }
+.job .role-line { margin: 0; font: 700 1rem/1.35 var(--body); }
+.job .when { margin: 4px 0 14px; font: 600 .78rem/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: #6b5547; }
+.job ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; font: 500 .98rem/1.5 var(--body); }
+.job-link { display: inline-block; margin-top: 16px; font-weight: 700; }
+@media (max-width: 980px) { .exp { grid-template-columns: 1fr; } }
